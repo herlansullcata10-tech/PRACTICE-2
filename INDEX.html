@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TecnoPartes | Piezas para computadora</title>
+<style>
+  :root{--fondo:#0e1522;--panel:#162033;--borde:#2a3a55;--texto:#e8eef7;--suave:#9fb0c8;--acento:#22d3ee;--acento2:#0b8fa6;--error:#ff8a8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+  .ancho{max-width:1120px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--borde);background:#0a101b}
+  header .ancho{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+  .logo{font-size:1.4rem;font-weight:800;letter-spacing:.3px}
+  .logo span{color:var(--acento)}
+  header p{margin:0;color:var(--suave);font-size:.95rem}
+  .hero{padding:28px 0 8px}
+  .hero h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2}
+  .hero p{margin:0;color:var(--suave)}
+  .pasos{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:14px 0 0;color:var(--suave);font-size:.95rem}
+  .pasos b{color:var(--acento)}
+  .diseno{display:grid;gap:22px;padding:18px 0 90px}
+  @media(min-width:900px){.diseno{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.lateral{position:sticky;top:14px}.barra-movil{display:none!important}}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .cats button{background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer}
+  .cats button[aria-pressed=true]{background:var(--acento);color:#04222a;border-color:var(--acento);font-weight:700}
+  .productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .tarjeta .tipo{font-size:.8rem;color:var(--acento);text-transform:uppercase;letter-spacing:.8px}
+  .tarjeta h3{margin:0;font-size:1.05rem}
+  .tarjeta .spec{color:var(--suave);font-size:.9rem;flex:1}
+  .precio{font-size:1.25rem;font-weight:800}
+  .btn{background:var(--acento);color:#04222a;border:0;border-radius:10px;min-height:46px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+  .btn:hover{background:#5be3f5}
+  .btn:focus-visible,.cats button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .caja{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:18px;margin-bottom:16px}
+  .caja h2{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+  .vacio{color:var(--suave);margin:0}
+  .linea{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--borde)}
+  .linea:last-of-type{border-bottom:0}
+  .linea small{color:var(--suave)}
+  .cant{display:flex;align-items:center;gap:8px;grid-column:1/-1}
+  .cant button{width:40px;height:40px;border-radius:8px;border:1px solid var(--borde);background:#0e1522;color:var(--texto);font-size:1.2rem;cursor:pointer}
+  .cant .quitar{width:auto;margin-left:auto;padding:0 12px;font-size:.9rem;color:var(--error)}
+  .total{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:800;padding-top:12px;border-top:1px solid var(--borde);margin-top:6px}
+  label.c{display:block;margin-bottom:12px;font-weight:600;font-size:.95rem}
+  label.c input,label.c select{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;font:inherit;color:var(--texto);background:#0e1522;border:1px solid var(--borde);border-radius:10px}
+  .entrega{display:flex;gap:10px;margin-bottom:12px}
+  .entrega label{flex:1;position:relative}
+  .entrega input{position:absolute;opacity:0}
+  .entrega span{display:block;text-align:center;padding:11px 6px;border:1px solid var(--borde);border-radius:10px;cursor:pointer;font-size:.95rem}
+  .entrega input:checked+span{background:var(--acento2);border-color:var(--acento);font-weight:700}
+  .entrega input:focus-visible+span{outline:3px solid #fff}
+  .guardar{display:flex;gap:10px;align-items:center;margin:4px 0 14px;font-size:.95rem;color:var(--suave)}
+  .guardar input{width:22px;height:22px;accent-color:var(--acento)}
+  #aviso{color:var(--error);font-weight:700;margin:0 0 10px}
+  .nota{color:var(--suave);font-size:.88rem;text-align:center;margin:10px 0 0}
+  .barra-movil{position:fixed;left:0;right:0;bottom:0;background:#0a101bf2;border-top:1px solid var(--borde);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .barra-movil a{text-decoration:none;display:flex;align-items:center}
+  footer{border-top:1px solid var(--borde);color:var(--suave);text-align:center;padding:22px 16px 96px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <div class="logo">Tecno<span>Partes</span></div>
+    <p>Piezas y accesorios para tu PC</p>
+  </div>
+</header>
+
+<div class="ancho">
+  <section class="hero">
+    <h1>Arma tu pedido en 3 pasos</h1>
+    <p>Elige tus piezas, completa tus datos de envío y te confirmamos por WhatsApp.</p>
+    <ul class="pasos"><li><b>1.</b> Elige productos</li><li><b>2.</b> Revisa tu pedido</li><li><b>3.</b> Datos de envío</li></ul>
+  </section>
+
+  <div class="diseno">
+    <main>
+      <div class="cats" id="cats" role="group" aria-label="Categorías"></div>
+      <div class="productos" id="productos"></div>
+    </main>
+
+    <aside class="lateral" id="pedido">
+      <div class="caja">
+        <h2>Tu pedido <small id="contador" style="color:var(--suave);font-weight:400"></small></h2>
+        <div id="carrito"></div>
+        <div class="total"><span>Total</span><span id="total">Bs 0</span></div>
+      </div>
+
+      <form class="caja" id="formulario" novalidate>
+        <h2>Datos de envío</h2>
+        <div class="entrega" role="radiogroup" aria-label="Forma de entrega">
+          <label><input type="radio" name="entrega" value="Envío a domicilio" checked><span>Envío a domicilio</span></label>
+          <label><input type="radio" name="entrega" value="Recojo en tienda"><span>Recojo en tienda</span></label>
+        </div>
+        <label class="c">Nombre completo<input id="nombre" type="text" autocomplete="name"></label>
+        <label class="c">Celular (WhatsApp)<input id="telefono" type="tel" autocomplete="tel"></label>
+        <div id="direccion-caja">
+          <label class="c">Ciudad
+            <select id="ciudad"><option value="">Elige tu ciudad</option></select>
+          </label>
+          <label class="c">Dirección<input id="direccion" type="text" autocomplete="street-address" placeholder="Calle, número, zona"></label>
+          <label class="c">Referencia (opcional)<input id="referencia" type="text" placeholder="Ej: casa blanca, portón negro"></label>
+        </div>
+        <label class="guardar"><input type="checkbox" id="recordar" checked> Guardar mis datos en este equipo para la próxima compra</label>
+        <p id="aviso" role="alert"></p>
+        <button class="btn" type="submit" style="width:100%;min-height:56px;font-size:1.1rem">Enviar pedido por WhatsApp</button>
+        <p class="nota">Se abrirá WhatsApp con tu pedido listo. Presiona “Enviar” y te confirmamos stock y costo de envío.</p>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<div class="barra-movil">
+  <strong id="total-movil">Bs 0</strong>
+  <a class="btn" href="#pedido">Ver pedido (<span id="n-movil">0</span>)</a>
+</div>
+<footer>© TecnoPartes · Precios de ejemplo, confirma disponibilidad por WhatsApp.</footer>
+
+<script>
+// ===== CAMBIA AQUÍ LOS DATOS DE TU TIENDA =====
+const WHATSAPP = "59100000000"; // 591 + número de la tienda, sin + ni espacios
+const CIUDADES = ["La Paz","El Alto","Cochabamba","Santa Cruz","Sucre","Oruro","Potosí","Tarija","Otra ciudad"];
+const PRODUCTOS = [
+  {id:1,cat:"Procesadores",nombre:"Procesador 6 núcleos",spec:"12 hilos, para uso diario y juegos",precio:1450},
+  {id:2,cat:"Procesadores",nombre:"Procesador 8 núcleos",spec:"16 hilos, edición y multitarea",precio:2350},
+  {id:3,cat:"Memoria RAM",nombre:"Memoria RAM 8 GB DDR4",spec:"3200 MHz, 1 módulo",precio:280},
+  {id:4,cat:"Memoria RAM",nombre:"Memoria RAM 16 GB DDR4",spec:"3200 MHz, 1 módulo",precio:520},
+  {id:5,cat:"Almacenamiento",nombre:"Disco SSD 480 GB",spec:"SATA, arranque rápido",precio:320},
+  {id:6,cat:"Almacenamiento",nombre:"Disco SSD NVMe 1 TB",spec:"M.2, alta velocidad",precio:780},
+  {id:7,cat:"Almacenamiento",nombre:"Disco duro 1 TB",spec:"3.5 pulgadas, 7200 RPM",precio:360},
+  {id:8,cat:"Tarjetas de video",nombre:"Tarjeta de video 8 GB",spec:"Para juegos en Full HD",precio:2900},
+  {id:9,cat:"Fuentes y gabinetes",nombre:"Fuente de poder 550 W",spec:"Certificada 80 Plus",precio:420},
+  {id:10,cat:"Fuentes y gabinetes",nombre:"Gabinete con ventiladores",spec:"Lateral de vidrio, 3 ventiladores",precio:480},
+  {id:11,cat:"Periféricos",nombre:"Teclado mecánico",spec:"Con luz, formato completo",precio:290},
+  {id:12,cat:"Periféricos",nombre:"Mouse gamer",spec:"6 botones, 7200 DPI",precio:140}
+];
+// ==============================================
+
+const $ = id => document.getElementById(id);
+const bs = n => "Bs " + n.toLocaleString("es-BO");
+let categoria = "Todos";
+let carrito = {};
+
+// Almacenamiento local: puede fallar (modo privado), por eso va en try/catch
+const guardar = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const leer = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
+const borrar = k => { try{ localStorage.removeItem(k); }catch(e){} };
+
+function pintarCategorias(){
+  const lista = ["Todos", ...new Set(PRODUCTOS.map(p => p.cat))];
+  $("cats").innerHTML = lista.map(c => `<button type="button" aria-pressed="${c===categoria}" data-cat="${c}">${c}</button>`).join("");
+}
+function pintarProductos(){
+  const lista = PRODUCTOS.filter(p => categoria==="Todos" || p.cat===categoria);
+  $("productos").innerHTML = lista.map(p => `
+    <article class="tarjeta">
+      <span class="tipo">${p.cat}</span>
+      <h3>${p.nombre}</h3>
+      <div class="spec">${p.spec}</div>
+      <div class="precio">${bs(p.precio)}</div>
+      <button class="btn" type="button" data-add="${p.id}">Agregar al pedido</button>
+    </article>`).join("");
+}
+function pintarCarrito(){
+  const ids = Object.keys(carrito);
+  let total = 0, unidades = 0;
+  $("carrito").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTOS.find(x => x.id == id), q = carrito[id];
+    total += p.precio*q; unidades += q;
+    return `<div class="linea">
+      <strong>${p.nombre}</strong><span>${bs(p.precio*q)}</span>
+      <div class="cant">
+        <button type="button" aria-label="Quitar uno" data-menos="${id}">−</button>
+        <span>${q}</span>
+        <button type="button" aria-label="Agregar uno" data-mas="${id}">+</button>
+        <button type="button" class="quitar" data-quitar="${id}">Quitar</button>
+      </div></div>`;
+  }).join("") : `<p class="vacio">Todavía no agregaste productos.</p>`;
+  $("total").textContent = $("total-movil").textContent = bs(total);
+  $("contador").textContent = unidades ? `(${unidades} ${unidades===1?"producto":"productos"})` : "";
+  $("n-movil").textContent = unidades;
+  guardar("tienda_carrito", carrito);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(t.dataset.cat){ categoria = t.dataset.cat; pintarCategorias(); pintarProductos(); }
+  if(t.dataset.add){ carrito[t.dataset.add] = (carrito[t.dataset.add]||0)+1; pintarCarrito(); }
+  if(t.dataset.mas){ carrito[t.dataset.mas]++; pintarCarrito(); }
+  if(t.dataset.menos){ if(--carrito[t.dataset.menos] <= 0) delete carrito[t.dataset.menos]; pintarCarrito(); }
+  if(t.dataset.quitar){ delete carrito[t.dataset.quitar]; pintarCarrito(); }
+});
+
+// Ciudades y datos guardados
+$("ciudad").innerHTML += CIUDADES.map(c => `<option>${c}</option>`).join("");
+const campos = ["nombre","telefono","ciudad","direccion","referencia"];
+const datos = leer("tienda_datos");
+if(datos) campos.forEach(c => { if(datos[c]) $(c).value = datos[c]; });
+const guardado = leer("tienda_carrito");
+if(guardado) carrito = Object.fromEntries(Object.entries(guardado).filter(([id]) => PRODUCTOS.some(p => p.id == id)));
+
+const entrega = () => document.querySelector('input[name="entrega"]:checked').value;
+document.querySelectorAll('input[name="entrega"]').forEach(r => r.addEventListener("change", () => {
+  $("direccion-caja").style.display = entrega()==="Recojo en tienda" ? "none" : "block";
+}));
+
+$("formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = Object.fromEntries(campos.map(c => [c, $(c).value.trim()]));
+  const domicilio = entrega() === "Envío a domicilio";
+  const falta =
+    !Object.keys(carrito).length ? "Agrega al menos un producto a tu pedido." :
+    !v.nombre ? "Escribe tu nombre completo." :
+    v.telefono.replace(/\D/g,"").length < 7 ? "Escribe un número de celular válido." :
+    domicilio && !v.ciudad ? "Elige tu ciudad." :
+    domicilio && !v.direccion ? "Escribe tu dirección de entrega." : "";
+  $("aviso").textContent = falta;
+  if(falta) return;
+
+  if($("recordar").checked) guardar("tienda_datos", v); else borrar("tienda_datos");
+
+  let total = 0;
+  const items = Object.entries(carrito).map(([id,q]) => {
+    const p = PRODUCTOS.find(x => x.id == id); total += p.precio*q;
+    return `• ${q} x ${p.nombre} - ${bs(p.precio*q)}`;
+  }).join("\n");
+  const envio = domicilio
+    ? `Entrega: Envío a domicilio\nCiudad: ${v.ciudad}\nDirección: ${v.direccion}${v.referencia ? "\nReferencia: "+v.referencia : ""}`
+    : "Entrega: Recojo en tienda";
+  const mensaje = `Hola TecnoPartes, quiero hacer este pedido:\n\n${items}\n\nTotal: ${bs(total)}\n\nNombre: ${v.nombre}\nCelular: ${v.telefono}\n${envio}`;
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+});
+
+pintarCategorias(); pintarProductos(); pintarCarrito();
+</script>
+</body>
+</html>
